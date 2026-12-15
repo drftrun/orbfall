@@ -13,13 +13,31 @@ Read in order. It ends with a complete game.
 
 - `start/introduction.md`: **Introduction.** What DriftEngine is, what ships in it, how its packages divide, and where to start reading this manual.
 - `start/installation.md`: **Installation.** Add DriftEngine to a project, set up the page, TypeScript and DriftScript, pick a backend for testing, and know what the licence asks of you.
-- `start/with-an-agent.md`: **Working with a coding agent.** Start a project a coding agent can build on, give the agent the engine's skill, and check every change by looking at the game on both backends.
+- `start/with-an-agent.md`: **Working with a coding agent.** Start a project a coding agent can build on, give the agent the engine's skill and tools, and check every change by looking at the game on both backends.
 - `start/hello-world.md`: **Hello world.** A complete first program. A renderer on a canvas, light, two meshes, a camera, a loop that turns a cube on a fixed clock, and a rule in DriftScript.
 - `start/the-loop.md`: **The loop.** A fixed simulation step, rendering between steps with alpha, pausing without freezing the screen, and the tick count replays and networking key on.
 - `start/moving-things.md`: **Moving things.** Read the keyboard, the mouse, a gamepad and a touch screen through one action map, and turn what you read into movement on the fixed step.
 - `start/first-game.md`: **Your first game.** A complete 3D game. An arena with physics, a character, crates to push, orbs to gather against the clock, sound, shadows, a HUD, and rules in DriftScript.
 - `start/a-2d-game.md`: **A 2D game.** A complete breakout game drawn in the XY plane by the same 3D renderer, with a camera that makes it read as flat and one mesh tinted per brick.
 - `start/shipping-to-the-web.md`: **Shipping to the web.** Build a DriftEngine game into static files, host it anywhere, test it on a phone, and know what a web build carries and why.
+
+## DriftEngine Studio
+
+The editor, in a browser tab: your first game from nothing, scenes, rules, people, light, code, an agent that builds with you, and where a game can go from there.
+
+- `studio/overview.md`: **What the studio is.** DriftEngine Studio is an editor for whole 3D games in a browser tab: what is where in its window, where your work is kept, and what it needs.
+- `studio/first-game.md`: **Your first game in the studio.** Make a small 3D game in DriftEngine Studio from nothing: a player, five coins, a rule that wins it and a counter on the screen, in ten minutes.
+- `studio/scene.md`: **Building a scene.** How to move about, place things, use components, prefabs, roads and terrain in DriftEngine Studio, and how to keep a large scene in order.
+- `studio/rules-and-timelines.md`: **Rules and timelines.** Say what happens in a game without code: rules that read as sentences, variables, messages, and timelines for doors, cameras, lights and cut scenes.
+- `studio/people-and-models.md`: **People, models and fights.** Put people in a game with DriftEngine Studio, bring in models and motions made elsewhere, give one the other's moves, and edit a fighter's frames.
+- `studio/light-and-picture.md`: **Light and picture.** Set the hour, the weather, haze, lamps, surfaces and lenses in DriftEngine Studio, and choose what the renderer does on a desktop and on a phone.
+- `studio/sounds.md`: **Sounds, music and effects.** Give every step, shot, splash, engine and fire in a DriftEngine Studio game its own sound and effect, and every scene its music.
+- `studio/online.md`: **Play with others.** Make a multiplayer game in DriftEngine Studio: rooms joined by a link or a code, scores for each player, and a way to try it as two on one computer.
+- `studio/code.md`: **Scripts and code.** Write DriftScript and TypeScript in DriftEngine Studio with the whole engine's names known, and keep a project in a folder of your own, in step both ways.
+- `studio/agent.md`: **With an agent.** Have an agent build in DriftEngine Studio: the one in the panel with your own key, one that runs on your computer, or the Claude, ChatGPT or Codex you have.
+- `studio/your-own-project.md`: **Open a project of your own.** Open any DriftEngine project from its folder in the studio: its code, its running game, its light and camera in hand, and an agent on the same files.
+- `studio/publishing.md`: **Deliver and publish.** Take a game out of DriftEngine Studio: a web page, a desktop or Android app, a kit for each store, or a page of its own where others play it and vote.
+- `studio/shortcuts.md`: **Shortcuts.** Every key of DriftEngine Studio in one table: playing, editing, the tools in the view, looking from a side, and how to find a command by its name.
 
 ## Concepts
 
@@ -32,6 +50,16 @@ How the engine thinks: its packages, its two backends, the scene graph, determin
 - `concepts/coordinates.md`: **Coordinates and units.** Metres, Y up, which way the camera looks, how matrices are laid out, and how a world larger than single precision stays exact.
 - `concepts/quality.md`: **Render quality.** The quality profile a renderer is built with, what each group of options does and costs, the defaults that surprise people, and the dials that move per frame.
 - `concepts/the-frame.md`: **The frame.** What happens between beginFrame and endFrame, in what order a game issues its work, where custom passes and compute fit, and how the GPU-driven path differs.
+
+## Games as files
+
+A game without a program: a folder of scenes, components and rules, the player that runs it, everything it can say, and code of its own. DriftEngine Studio edits it.
+
+- `games/games-as-files.md`: **Games as files.** A folder of JSON, DriftScript and assets that is a whole game, the player that runs it on a page, and the run with no page that proves it can be won.
+- `games/people-fights-and-races.md`: **People, fights and races.** Characters and cars made from numbers, how any character from outside does the same motions, and what makes a versus fighter or a street race out of files.
+- `games/code-of-its-own.md`: **A game's own code.** TypeScript inside a game made of files, with the whole engine. Components, drawing, screens of your own, libraries from npm, or the whole page.
+- `games/shaders.md`: **Shaders in a game of files.** A few lines of GLSL decide what a surface is made of, what lies over the screen or what the sky is, with settings the editor shows, on WebGPU and WebGL2.
+- `games/components-and-rules.md`: **Components and rules.** Every component a thing can have, everything a rule can wait for, ask and do, what can be on the screen, and the fields of a world and of the game.
 
 ## DriftScript
 
@@ -60,7 +88,8 @@ Everything that puts pixels on the screen: meshes and materials, lights and shad
 - `rendering/driftlight.md`: **DriftLight.** Every fixed light in a scene lights the world, near or far: the lights the frame does not shade summed into an occluded volume.
 - `rendering/driftray.md`: **DriftRay.** Light that bounces, traced on the GPU through signed distance fields into the probe grid every frame, so a room follows its own changes. WebGPU only.
 - `rendering/reflections.md`: **Reflections.** What shiny surfaces show: the sky gradient, a captured room, a grid of probes baked a little at a time, bounced light and an HDR sky.
-- `rendering/sky-and-atmosphere.md`: **Sky and atmosphere.** A procedural sky with sun, moon, stars and clouds, a celestial clock for a real latitude and date, and a palette that lights the hours.
+- `rendering/sky-and-atmosphere.md`: **Sky and atmosphere.** A sky of real air that lights the world under it, or one you paint; a sun, moon and stars placed by a celestial clock for a real latitude and date.
+- `rendering/clouds.md`: **Clouds.** Clouds with a body to stand under, fly through and look down on, by height and cover or put by hand, lit by the sky and shading the ground.
 - `rendering/fog-and-weather.md`: **Fog and weather.** Height fog and linear fog, the underwater atmosphere, one wind for the scene, rain that stops under roofs, lightning, and storm debris.
 - `rendering/water.md`: **Water.** One water for sea, lake, fountain and canal: waves the wind builds, Fresnel and planar reflections, caustics, and the view from below.
 - `rendering/wet-surfaces.md`: **Wet surfaces.** A world that gets wet in the rain and dries after, puddles that fade at their rims and mirror the street, and the sheen of an oil slick.
@@ -69,7 +98,7 @@ Everything that puts pixels on the screen: meshes and materials, lights and shad
 - `rendering/drifttr.md`: **DriftTR.** Draw the scene at a fraction of the output size and rebuild the full picture from this frame and the ones before it, on WebGPU.
 - `rendering/gpu-driven.md`: **The GPU-driven pipeline.** A second pipeline for very large scenes on WebGPU: the device culls, picks detail and draws clusters, and shades once per material.
 - `rendering/particles.md`: **Particles.** Sparks, smoke and motes from a pool and a batch, deterministic emission, textured sprites and flipbooks, particles placed by your own plan, and birds.
-- `rendering/text-and-overlays.md`: **Text and overlays.** A built-in pixel font for heads-up displays, panels and keycaps, a portrait in a box of its own, and distance-field text in the world.
+- `rendering/text-and-overlays.md`: **Text and overlays.** A built-in pixel font for heads-up displays, panels and keycaps, a portrait in a box of its own, and text in the world, flat or in solid letters.
 - `rendering/picking.md`: **Picking.** What is under the pointer, from meshes registered for it, with the hit's point and distance, moving pickables, and a set of your own.
 - `rendering/custom-passes.md`: **Custom passes and compute.** Add a draw pass of your own, fill targets it owns before the frame opens, dispatch compute on WebGPU, and keep a pass right on both backends.
 
@@ -111,7 +140,7 @@ Getting what artists make into a game: importing models, the .drft container and
 - `content/importing-models.md`: **Importing models.** Reading glTF, OBJ, STL, USD, 3MF, FBX and Blender files, at build time with the baker or in a worker when a player brings a file.
 - `content/drft.md`: **The .drft container.** The engine's own file: loaded without parsing, streamed onto the screen as it arrives, and opened by every future reader.
 - `content/audio.md`: **Sound and music.** A mix of buses and snapshots, sounds by name, music whose kick drives lights, sounds placed among rooms and walls, and scripts that play it all.
-- `content/cli.md`: **Command-line tools.** The baker and its options, comparing two containers, building a distance-field font, the visual gate, the frame audit and the dev servers.
+- `content/cli.md`: **Command-line tools.** The baker and its options, exporting back to glTF, comparing two containers, a distance-field font, the visual gate, the frame audit and the dev servers.
 
 ## Interface
 

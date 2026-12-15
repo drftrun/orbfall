@@ -43,10 +43,26 @@ npm run dev
 ```
 
 It never prompts, and it writes a Vite and TypeScript project with `AGENTS.md`, this skill in
-`.agents/skills/` and `.claude/skills/`, a test runner and a `look` script. In an existing project,
+`.agents/skills/` and `.claude/skills/`, a test runner, a `look` script and the configuration of the
+tools below. In an existing project,
 `npm install @driftengine/core @driftengine/script driftscript` and follow the installation page
-in [references/manual.md](references/manual.md); `npm create @driftengine@latest . -- --skill`
-adds this skill to it.
+in [references/manual.md](references/manual.md); `npm create @driftengine@latest . -- --skill --mcp`
+adds this skill and the tools to it.
+
+## Use the `driftengine` tools when you have them
+
+A project started this way brings a local MCP server, `@driftengine/mcp`. If its tools are in your
+list, prefer them to searching `node_modules` or the web: they answer for the installed version.
+
+- Before writing a call you are not sure of: `lookup_api` with the name. It gives the declaration, the
+  documentation and the import, and says so when the name does not exist.
+- For how to do something: `search_docs`, then `read_docs` for the section it names.
+- After changing a `.drs` file: `check_script`. The type checker does not read those files.
+- After changing what is drawn: `look`, and look at the pictures it returns. For anything past the
+  first seconds, `play` with the keys and waits that get there.
+- When asked about speed, or before and after a change made for speed: `measure`.
+
+Without them, everything below works from the command line.
 
 ## Check every change with `npm run check`
 
@@ -56,6 +72,10 @@ with `?backend=webgl2`, and writes `.driftengine/look/webgpu.png`, `webgl2.png` 
 
 - It **fails** on a console error or warning, on a canvas that is one flat colour, and when the
   backend asked for is not the one that drew. Each problem is a line in its output.
+- It **lists surfaces in one plane** (`surfaces:` lines): two meshes whose order rounding decides, which
+  flicker as the camera moves and which no still picture shows. Draw one on a higher `depthLayer`,
+  `drawMesh`'s third argument, or leave a gap; a pair that is meant goes in `allow` in
+  `scripts/look.mjs`. Name meshes with `createMesh(data, { label })` and the lines name them.
 - It **exits 2** when it cannot look: no browser (set `CHROME_PATH`), or no hardware GPU, which it
   refuses rather than trust a software rasteriser. `npm run look -- --headed` opens a real window,
   which reaches the GPU on machines where headless does not.
@@ -98,11 +118,11 @@ Geometry built once, with colour as vertex data:
  * is two units on a side.
  */
 const shapes = new MeshBuilder();
-shapes.addBox([0, 1, 0], [1, 1, 1], [0.85, 0.45, 0.25]);
+shapes.addBox([0, 1, 0], [1, 1, 1], srgbColor(0.85, 0.45, 0.25));
 const cube = renderer.createMesh(shapes.build());
 
 const slab = new MeshBuilder();
-slab.addBox([0, -0.25, 0], [12, 0.25, 12], [0.3, 0.32, 0.36]);
+slab.addBox([0, -0.25, 0], [12, 0.25, 12], srgbColor(0.3, 0.32, 0.36));
 const ground = renderer.createMesh(slab.build());
 ```
 
@@ -131,7 +151,7 @@ startLoop({
 
     camera.updateMatrices(canvas.height > 0 ? canvas.width / canvas.height : 1);
 
-    renderer.beginFrame([0.05, 0.06, 0.09]);
+    renderer.beginFrame(CLEAR);
     renderer.bindMeshPass(camera, ENV);
     renderer.drawMesh(ground, stillness.worldMatrix);
     renderer.drawMesh(cube, spinner.worldMatrix);
@@ -187,10 +207,17 @@ and its rules in DriftScript. Read it before building anything larger than the s
 
 ## Traps that look like engine bugs
 
+- **Stripes that flicker as the camera moves**: two surfaces in one plane. `npm run look` names them.
 - **A lamp that does not glow**: emissive is multiplied by the environment's `nightFactor`, so with
   `nightFactor: 0` nothing emits and bloom finds nothing.
 - **Bloom that does nothing**: it reads its threshold in scene units, so it needs `hdrScene: true`
   and a `bloomThreshold` something in the scene exceeds.
+- **Colours that come out pale, or a model that comes out dark**: the renderer works in linear
+  values and encodes them for the screen at the end (`outputTransform: 'srgb'`, the default), every
+  pass and the clear colour alike. A colour picked by eye goes through `srgbColor(r, g, b)`, and a
+  mesh whose colours were picked by eye is built with `build({ colorSpace: 'srgb' })`; an image of
+  colours is uploaded as sRGB, which the model loaders do. A light's intensity is an amount, not a
+  look, and stays as it is.
 - **A box twice the size intended**: `addBox(centre, halfExtents, colour)` takes half extents.
 - **A blank or stretched canvas**: the canvas is sized by CSS and `renderer.resize()` reads that
   size back; call it once and on every `resize`. A canvas inside `display: none` has no size.
@@ -200,6 +227,21 @@ and its rules in DriftScript. Read it before building anything larger than the s
   source, so the call must be spelled out, not reached through a variable.
 - **Testing one backend**: `?backend=webgl2` or `?backend=webgpu` forces one; the engine badge over
   the first seconds is declined with `?splash=0`. `look` does both for you.
+- **No sound for a player on a gamepad alone**: a browser starts audio only after a key press, a
+  click or a touch on the page, and a gamepad button is none of them. Make the audio graph on the
+  first `keydown` or `pointerdown`, as the first-game template does, and say on screen that a key
+  or a tap turns the sound on.
+
+## Seeing past the first seconds
+
+`look` photographs the game as it starts. To check what a player reaches by playing, use the `play`
+tool. Without it, drive the page with the instruments `look` is built from, which the engine ships in `@driftengine/core/scripts/`:
+`browser.mjs`'s `launch` and `requireHardwareGpu` start a browser on the real GPU, `look.mjs`'s
+`gpuFlagsFor()` gives that system's flags and `lookUrl(url, backend)` the address, and `cdp.mjs`'s
+`connect(port)` and `client.page(url)` open the game. On a page, `page.call('Input.dispatchKeyEvent',
+{ type: 'keyDown', code: 'KeyW', key: 'w' })` holds a key and `keyUp` lets it go, `page.frames(n)`
+lets frames pass, `page.screenshot(file)` photographs and `page.logs` holds the console. Close the
+page, the client and then the browser when done, or a browser is left running.
 
 ## Finding the API for the installed version
 
@@ -207,9 +249,14 @@ and its rules in DriftScript. Read it before building anything larger than the s
 node -p "require('@driftengine/core/package.json').version"
 ```
 
-- **Types**: `node_modules/@driftengine/core/dist/index.d.ts` (and each other package's) lists every
-  export, with a comment on what it does and, where it is a decision, what it costs. Search it
-  before guessing a name.
+- **Types**: `node_modules/@driftengine/core/dist/index.d.ts` names every export and the module it
+  comes from; the comment documenting it is in that module's own `.d.ts`, so follow the path. The
+  renderer's methods, for both backends, are documented in `dist/render/backend/webgl2/renderer.d.ts`,
+  and physics, which core re-exports, in `node_modules/@driftengine/physics/dist/`. Search before
+  guessing a name: `grep -rn "addTube" node_modules/@driftengine/*/dist --include=*.d.ts`.
+- **DriftScript**, the language itself: `node_modules/driftscript/docs/LANGUAGE.md` covers its
+  types, `let` and `var`, its operators and that nothing converts implicitly. What a script may
+  call from the engine is the manual's `scripting/reach.md`.
 - **The manual**, one Markdown page per subject, at the installed version's tag:
   [references/manual.md](references/manual.md) lists every page and its address.
 - **The examples**, one capability each, typechecked and runnable at that tag:
