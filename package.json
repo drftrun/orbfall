@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@driftengine/audio": "^4.22.0",
-    "@driftengine/core": "^4.22.0",
+    "@driftengine/core": "^4.23.0",
     "@driftengine/script": "^4.22.0",
     "driftscript": "1.17.0"
   },
