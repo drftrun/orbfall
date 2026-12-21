@@ -16,8 +16,8 @@
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
-    "@driftengine/audio": "^4.22.0",
-    "@driftengine/core": "^4.24.0",
+    "@driftengine/audio": "^4.25.0",
+    "@driftengine/core": "^4.25.0",
     "@driftengine/script": "^4.24.0",
     "driftscript": "1.17.0"
   },
