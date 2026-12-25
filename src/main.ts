@@ -324,7 +324,8 @@ const move = { x: 0, y: 0 };
 // #endregion
 
 // #region sound
-// A browser lets a page make sound only after a gesture, so the graph is made on the first press.
+// A browser lets a page make sound only after a gesture, so the graph is made on the first press. Of a finger
+// that is as it lifts: a page that asks while it is only down is given a graph that stays silent.
 let sound: AudioGraph | null = null;
 let soundAsked = false;
 async function startSound(): Promise<void> {
@@ -339,7 +340,7 @@ async function startSound(): Promise<void> {
   sound = graph;
   await graph.registry.load(graph.context);
 }
-addEventListener('pointerdown', () => void startSound());
+addEventListener('pointerup', () => void startSound());
 addEventListener('keydown', () => void startSound());
 
 function play(name: string, gain: number): void {
